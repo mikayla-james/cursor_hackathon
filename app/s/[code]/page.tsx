@@ -41,6 +41,9 @@ function madlibSnapshot(t: Teammate): string {
     noun: t.noun,
     lang: t.lang,
     karaoke: t.karaoke,
+    animal: t.animal,
+    verb: t.verb,
+    goal: t.goal,
   });
 }
 
@@ -54,6 +57,9 @@ function teammateToDraft(t: Teammate): Teammate {
     noun: t.noun ?? "",
     lang: t.lang ?? "",
     karaoke: t.karaoke ?? "",
+    animal: t.animal ?? "",
+    verb: t.verb ?? "",
+    goal: t.goal ?? "",
   };
 }
 
@@ -199,6 +205,9 @@ function SessionRoomInner({ code, slot }: SessionRoomInnerProps) {
         noun: draft.noun,
         lang: draft.lang,
         karaoke: draft.karaoke,
+        animal: draft.animal,
+        verb: draft.verb,
+        goal: draft.goal,
       })
         .then(() => {
           lastSaved.current = snap;

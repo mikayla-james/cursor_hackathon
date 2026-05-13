@@ -18,4 +18,7 @@ export type Teammate = {
   noun: string;
   lang: string;
   karaoke: string;
+  animal: string;
+  verb: string;
+  goal: string;
 };

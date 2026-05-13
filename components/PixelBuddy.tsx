@@ -5,6 +5,7 @@ type PixelBuddyProps = {
 };
 
 const FACE = "#f3d9c6";
+const HAIR = "#4a2e1a";
 
 export function PixelBuddy({ sprite, accentHex, name }: PixelBuddyProps) {
   return (
@@ -21,6 +22,7 @@ export function PixelBuddy({ sprite, accentHex, name }: PixelBuddyProps) {
               let bg = "transparent";
               if (code === "2") bg = accentHex;
               if (code === "3") bg = FACE;
+              if (code === "5") bg = HAIR;
               return (
                 <div
                   key={ci}

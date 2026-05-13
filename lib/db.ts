@@ -17,6 +17,9 @@ function emptyTeammateFields(): Omit<
     noun: "",
     lang: "",
     karaoke: "",
+    animal: "",
+    verb: "",
+    goal: "",
   };
 }
 
@@ -30,7 +33,10 @@ function isDefaultRow(t: Teammate): boolean {
     (t.adjective ?? "").trim() === e.adjective &&
     (t.noun ?? "").trim() === e.noun &&
     (t.lang ?? "").trim() === e.lang &&
-    (t.karaoke ?? "").trim() === e.karaoke
+    (t.karaoke ?? "").trim() === e.karaoke &&
+    (t.animal ?? "").trim() === e.animal &&
+    (t.verb ?? "").trim() === e.verb &&
+    (t.goal ?? "").trim() === e.goal
   );
 }
 
@@ -53,6 +59,9 @@ export function rowToTeammate(row: Record<string, unknown>): Teammate {
     noun: String(row.noun ?? ""),
     lang: String(row.lang ?? ""),
     karaoke: String(row.karaoke ?? ""),
+    animal: String(row.animal ?? ""),
+    verb: String(row.verb ?? ""),
+    goal: String(row.goal ?? ""),
   };
 }
 
@@ -117,7 +126,7 @@ export async function getTeammates(sessionId: string): Promise<Teammate[]> {
   const { data, error } = await supabase
     .from("teammates")
     .select(
-      "id, session_id, slot, name, pronouns, accent_hex, favorite_spot, adjective, noun, lang, karaoke, submitted",
+      "id, session_id, slot, name, pronouns, accent_hex, favorite_spot, adjective, noun, lang, karaoke, animal, verb, goal, submitted",
     )
     .eq("session_id", sessionId)
     .order("slot", { ascending: true });
@@ -153,6 +162,9 @@ export type TeammateUpdateFields = Partial<
     | "noun"
     | "lang"
     | "karaoke"
+    | "animal"
+    | "verb"
+    | "goal"
   >
 >;
 
@@ -171,6 +183,9 @@ export async function updateTeammate(
   if (fields.noun !== undefined) payload.noun = fields.noun;
   if (fields.lang !== undefined) payload.lang = fields.lang;
   if (fields.karaoke !== undefined) payload.karaoke = fields.karaoke;
+  if (fields.animal !== undefined) payload.animal = fields.animal;
+  if (fields.verb !== undefined) payload.verb = fields.verb;
+  if (fields.goal !== undefined) payload.goal = fields.goal;
 
   if (Object.keys(payload).length === 0) return;
 
@@ -218,5 +233,8 @@ export function teammatesOrderedForStory(teammates: Teammate[]): Teammate[] {
       noun: t.noun,
       lang: t.lang,
       karaoke: t.karaoke,
+      animal: t.animal,
+      verb: t.verb,
+      goal: t.goal,
     }));
 }

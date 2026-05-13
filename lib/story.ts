@@ -22,6 +22,9 @@ const FALLBACKS: Teammate = {
   noun: "thing",
   lang: "their favorite language",
   karaoke: "a song they will not name",
+  animal: "a small animal",
+  verb: "walk",
+  goal: "see what happens",
 };
 
 function withFallbacks(t: Teammate): Teammate {
@@ -35,23 +38,57 @@ function withFallbacks(t: Teammate): Teammate {
     noun: pick(t.noun, FALLBACKS.noun),
     lang: pick(t.lang, FALLBACKS.lang),
     karaoke: pick(t.karaoke, FALLBACKS.karaoke),
+    animal: pick(t.animal, FALLBACKS.animal),
+    verb: pick(t.verb, FALLBACKS.verb),
+    goal: pick(t.goal, FALLBACKS.goal),
   };
 }
 
-const LANDMARKS = [
-  "the Red Line",
-  "Memorial Drive",
-  "the Kendall T plaza",
-  "the Moderna lobby",
-] as const;
-
 const N_WORDS = ["", "One", "Two", "Three", "Four", "Five"] as const;
+const N_WORDS_LOWER = ["", "one", "two", "three", "four", "five"] as const;
 
 function formatNameList(names: string[]): string {
   if (names.length === 0) return "";
   if (names.length === 1) return names[0]!;
   if (names.length === 2) return `${names[0]} and ${names[1]}`;
   return `${names.slice(0, -1).join(", ")}, and ${names[names.length - 1]!}`;
+}
+
+function introForTeammate(index: number, t: Teammate): { title: string; html: string } {
+  const style = index % 5;
+  if (style === 0) {
+    return {
+      title: "Breaking news",
+      html:
+        `Breaking: at approximately 6:47 PM, sources confirm that ${strong(t.name)} was seen ${strong(t.verb)}ing out of ${strong(t.favorite_spot)} carrying what witnesses describe as a "${strong(`${t.adjective} ${t.noun}`)}" and reportedly accompanied by a single ${strong(t.animal)}. When questioned, they cited an unspecified affinity for ${strong(t.lang)} and refused to comment further, except to confirm that ${strong(t.karaoke)} was, in their words, "absolutely playing." Officials say their objective for the evening is to ${strong(t.goal)}. The public is advised to remain calm.`,
+    };
+  }
+  if (style === 1) {
+    return {
+      title: "From the dating app",
+      html:
+        `${strong(t.name)}, ${strong(t.lang)} enthusiast, recently spotted at ${strong(t.favorite_spot)}. Likes: long walks (often ${strong(t.verb)}ing), ${strong(t.karaoke)} at unreasonable volumes, and one specific ${strong(t.animal)} that may or may not be metaphorical. Currently carrying: a ${strong(`${t.adjective} ${t.noun}`)}. Looking for: someone who won't ask too many questions about it. Tonight's goal: ${strong(t.goal)}. Swipe right if you also believe in low-stakes destiny.`,
+    };
+  }
+  if (style === 2) {
+    return {
+      title: "Coming this fall",
+      html:
+        `In a world where ${strong(t.lang)} has gone quiet... one programmer dares to ${strong(t.verb)} out of ${strong(t.favorite_spot)}... armed only with a ${strong(`${t.adjective} ${t.noun}`)}... and accompanied by a single, determined ${strong(t.animal)}. They said it couldn't be done. They were probably right. But ${strong(t.name)} has a plan, a playlist (track one: ${strong(t.karaoke)}), and exactly one objective: ${strong(t.goal)}. Coming this fall, to a hackathon near you.`,
+    };
+  }
+  if (style === 3) {
+    return {
+      title: "An internal monologue",
+      html:
+        `It started, as these things do, at ${strong(t.favorite_spot)}. ${strong(t.name)} had the ${strong(`${t.adjective} ${t.noun}`)}. They had the ${strong(t.animal)}. They had ${strong(t.karaoke)} stuck in their head like a curse. Nobody asked them to ${strong(t.verb)}, but here we are. ${strong(t.lang)} taught them everything they needed to know about surviving a Tuesday. The plan was always the same: ride the Red Line, find the building, ${strong(t.goal)}. Easier said. Always easier said.`,
+    };
+  }
+  return {
+    title: "Once upon a Tuesday",
+    html:
+      `Once upon a Tuesday, ${strong(t.name)} went ${strong(t.verb)}ing out of ${strong(t.favorite_spot)}. In their hands: one ${strong(`${t.adjective} ${t.noun}`)}. By their side: a small ${strong(t.animal)}. The ${strong(t.animal)} did not seem to mind being there. Together they hummed ${strong(t.karaoke)}, because that was the song. ${strong(t.name)} spoke ${strong(t.lang)} to computers and to the ${strong(t.animal)} (the ${strong(t.animal)} understood approximately none of it). And off they went, with one thought between them: ${strong(t.goal)}. The End. (For now.)`,
+  };
 }
 
 export function storyBlocks(
@@ -62,55 +99,37 @@ export function storyBlocks(
   const tm = teammates.map(withFallbacks);
   const blocks: { title: string; html: string }[] = [];
 
-  const t0 = tm[0]!;
-  blocks.push({
-    title: "Where it begins",
-    html:
-      `Tonight ${strong(t0.name)} walks out of ${strong(t0.favorite_spot)} ` +
-      `with a ${strong(`${t0.adjective} ${t0.noun}`)} in one pocket and the legendary ` +
-      `${strong(t0.noun)} of ${strong(t0.lang)} in the other. ` +
-      `${strong(t0.karaoke)} is stuck in their head, which feels correct. ` +
-      `The plan is simple: ride the Red Line, find Moderna, learn something, build something.`,
-  });
-
-  for (let idx = 1; idx < tm.length; idx++) {
-    const t = tm[idx]!;
-    const landmark = LANDMARKS[(idx - 1) % LANDMARKS.length]!;
-    const useA = (idx - 1) % 2 === 0;
-    const body = useA
-      ? `By the time the crew reaches ${strong(landmark)}, ${strong(t.name)} is already there, fresh from ${strong(t.favorite_spot)}. They have been thinking about a ${strong(`${t.adjective} ${t.noun}`)} for most of the afternoon, which is the kind of thing that happens when you write ${strong(t.lang)} for a living. ${strong(t.karaoke)} is playing somewhere in their head.`
-      : `Somewhere along ${strong(landmark)}, ${strong(t.name)} falls into step, fresh from ${strong(t.favorite_spot)}. They are carrying a ${strong(`${t.adjective} ${t.noun}`)}, possibly metaphorical, and the quiet confidence of someone whose first language to machines is ${strong(t.lang)}. Their walk-up song is ${strong(t.karaoke)}, which is the kind of thing that announces itself.`;
-    blocks.push({
-      title: "A friend on the way",
-      html: body,
-    });
+  for (let i = 0; i < tm.length; i++) {
+    blocks.push(introForTeammate(i, tm[i]!));
   }
 
-  let atDoor =
-    "The crew reaches Moderna's lobby. Laptops bloom open on every flat surface. The pizza boxes give off a holy steam. ";
-
-  if (tm.length === 1) {
+  const n = tm.length;
+  const nLower = N_WORDS_LOWER[n] ?? String(n);
+  let convergence = "";
+  if (n === 1) {
+    convergence +=
+      "Inside the Moderna lobby, one figure walks in alone. Laptops bloom open on every flat surface. The pizza boxes give off a holy steam. ";
     const only = tm[0]!;
-    atDoor += `${strong(only.name)}'s ${strong(only.noun)} comes up and everyone agrees it might actually be the best one. `;
+    convergence += `${strong(only.name)}'s ${strong(only.noun)} comes up and everyone agrees it might actually be the best one.`;
   } else {
+    convergence += `Inside the Moderna lobby, ${nLower} figures spot each other across the room and recognize the look: people about to do a thing on purpose. Laptops bloom open on every flat surface. The pizza boxes give off a holy steam. `;
     for (let i = 0; i < tm.length; i++) {
       const t = tm[i]!;
       const pat = i % 3;
       if (pat === 0) {
-        atDoor += `Someone makes a joke about the ${strong(t.noun)}. `;
+        convergence += ` Someone makes a joke about ${strong(t.name)}'s ${strong(t.noun)}.`;
       } else if (pat === 1) {
-        atDoor += `Someone else mentions the ${strong(t.noun)}. `;
+        convergence += ` Someone else mentions ${strong(t.name)}'s ${strong(t.noun)}.`;
       } else {
-        atDoor += `${strong(t.name)}'s ${strong(t.noun)} comes up and everyone agrees it might actually be the best one. `;
+        convergence += ` ${strong(t.name)}'s ${strong(t.noun)} comes up and everyone agrees it might actually be the best one.`;
       }
     }
   }
 
   const last = tm[tm.length - 1]!;
-  atDoor += `Somewhere in the room, very quietly, someone is still humming ${strong(last.karaoke)}.`;
-  blocks.push({ title: "At the door", html: atDoor });
+  convergence += ` Somewhere in the room, very quietly, someone is still humming ${strong(last.karaoke)}.`;
+  blocks.push({ title: "At Moderna", html: convergence });
 
-  const n = tm.length;
   const nWord = N_WORDS[n] ?? String(n);
   const sIfPlural = n === 1 ? "" : "s";
   const nameListInner = formatNameList(tm.map((t) => escapeHtml(t.name)));

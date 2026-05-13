@@ -115,6 +115,39 @@ export function TeammateForm({
             onChange={(e) => patch({ karaoke: e.target.value })}
           />
         </label>
+        <label className="block space-y-1">
+          <span className="text-sm text-slate-400">An animal</span>
+          <input
+            type="text"
+            className={inputClass}
+            disabled={disabled}
+            placeholder="axolotl, ferret, walrus, otter..."
+            value={value.animal}
+            onChange={(e) => patch({ animal: e.target.value })}
+          />
+        </label>
+        <label className="block space-y-1">
+          <span className="text-sm text-slate-400">A verb (present tense)</span>
+          <input
+            type="text"
+            className={inputClass}
+            disabled={disabled}
+            placeholder="skip, negotiate, yodel, sprint..."
+            value={value.verb}
+            onChange={(e) => patch({ verb: e.target.value })}
+          />
+        </label>
+        <label className="block space-y-1">
+          <span className="text-sm text-slate-400">Your goal for tonight</span>
+          <input
+            type="text"
+            className={inputClass}
+            disabled={disabled}
+            placeholder="could be silly or sincere"
+            value={value.goal}
+            onChange={(e) => patch({ goal: e.target.value })}
+          />
+        </label>
       </div>
     </section>
   );
