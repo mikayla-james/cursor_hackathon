@@ -1,4 +1,15 @@
+export type Session = {
+  id: string;
+  code: string;
+  team_size: number;
+  locked: boolean;
+};
+
 export type Teammate = {
+  id?: string;
+  session_id?: string;
+  slot?: number;
+  submitted?: boolean;
   name: string;
   pronouns: string;
   accent_hex: string;
